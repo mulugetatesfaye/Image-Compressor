@@ -1,6 +1,33 @@
-import { clerkMiddleware } from '@clerk/nextjs/server';
+import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
+import { NextResponse } from 'next/server';
 
-export default clerkMiddleware();
+// Define public routes that don't require authentication
+const isPublicRoute = createRouteMatcher([
+  '/',
+  '/sign-in(.*)',
+  '/sign-up(.*)',
+  '/api/compress',
+  '/api/download/(.*)',
+  '/features',
+  '/faq',
+  '/about',
+  '/privacy',
+  '/terms',
+  '/api/webhooks/(.*)',
+]);
+
+export default clerkMiddleware((auth, request) => {
+  // Allow public routes
+  if (isPublicRoute(request)) {
+    return NextResponse.next();
+  }
+
+  // Protect all other routes
+  // Uncomment if you want to require auth for certain routes
+  // auth().protect();
+  
+  return NextResponse.next();
+});
 
 export const config = {
   matcher: [

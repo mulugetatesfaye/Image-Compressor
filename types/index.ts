@@ -97,3 +97,29 @@ export interface CompressionResult {
   height: number;
   downloadUrl?: string;
 }
+
+// Add to existing types
+export interface CompressionPreset {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  settings: CompressionSettings;
+  color: string;
+}
+
+export interface PersistedState {
+  files: Omit<FileItem, 'file' | 'compressedBlob'>[];
+  globalSettings: CompressionSettings;
+  mode: CompressionMode;
+  timestamp: number;
+}
+
+export interface ErrorLog {
+  id: string;
+  timestamp: number;
+  type: 'validation' | 'compression' | 'upload' | 'download' | 'network';
+  message: string;
+  fileId?: string;
+  stack?: string;
+}

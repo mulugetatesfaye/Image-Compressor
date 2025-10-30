@@ -1,62 +1,67 @@
-import type { Metadata, Viewport } from 'next';
-import './globals.css';
-import { ClerkProvider } from '@clerk/nextjs';
-import { Analytics } from '@vercel/analytics/react';
-import { SpeedInsights } from '@vercel/speed-insights/next';
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+import { ClerkProvider } from "@clerk/nextjs";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { ThemeProvider } from "@/components/theme-provider";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://imagecompressor.app';
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://imagecompressor.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Free Online Image Compressor | Compress JPG, PNG, WebP, AVIF',
-    template: '%s | ImageCompressor',
+    default: "Free Online Image Compressor | Compress JPG, PNG, WebP, AVIF",
+    template: "%s | ImageCompressor",
   },
-  description: 'Professional image compressor to reduce JPG, PNG, WebP, and AVIF file sizes by up to 90% without losing quality. Fast, free, and works offline.',
+  description:
+    "Professional image compressor to reduce JPG, PNG, WebP, and AVIF file sizes by up to 90% without losing quality. Fast, free, and works offline.",
   keywords: [
-    'image compressor',
-    'compress jpg',
-    'compress png',
-    'webp converter',
-    'avif converter',
-    'reduce image size',
-    'image optimizer',
-    'optimize images for web',
-    'compress images online',
-    'free image compressor',
-    'lossless image compression',
-    'batch image compressor',
+    "image compressor",
+    "compress jpg",
+    "compress png",
+    "webp converter",
+    "avif converter",
+    "reduce image size",
+    "image optimizer",
+    "optimize images for web",
+    "compress images online",
+    "free image compressor",
+    "lossless image compression",
+    "batch image compressor",
   ],
-  authors: [{ name: 'ImageCompressor Team' }],
-  creator: 'ImageCompressor',
-  publisher: 'ImageCompressor',
+  authors: [{ name: "ImageCompressor Team" }],
+  creator: "ImageCompressor",
+  publisher: "ImageCompressor",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
   openGraph: {
-    type: 'website',
-    locale: 'en_US',
+    type: "website",
+    locale: "en_US",
     url: siteUrl,
-    siteName: 'ImageCompressor',
-    title: 'Free Online Image Compressor | Reduce Image Size Instantly',
-    description: 'Compress and optimize images without quality loss. Supports JPG, PNG, WebP, AVIF. Fast, secure, and works in your browser.',
+    siteName: "ImageCompressor",
+    title: "Free Online Image Compressor | Reduce Image Size Instantly",
+    description:
+      "Compress and optimize images without quality loss. Supports JPG, PNG, WebP, AVIF. Fast, secure, and works in your browser.",
     images: [
       {
         url: `${siteUrl}/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: 'ImageCompressor - Free Online Image Compression Tool',
+        alt: "ImageCompressor - Free Online Image Compression Tool",
       },
     ],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Free Online Image Compressor',
-    description: 'Compress JPG, PNG, WebP, AVIF images instantly. Reduce file size by up to 90%.',
+    card: "summary_large_image",
+    title: "Free Online Image Compressor",
+    description:
+      "Compress JPG, PNG, WebP, AVIF images instantly. Reduce file size by up to 90%.",
     images: [`${siteUrl}/og-image.jpg`],
-    creator: '@imagecompressor',
+    creator: "@imagecompressor",
   },
   robots: {
     index: true,
@@ -64,17 +69,16 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION,
     yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION,
-    // Use 'other' for Bing and other verification services
     other: {
-      'msvalidate.01': process.env.NEXT_PUBLIC_BING_VERIFICATION || '',
+      "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION || "",
     },
   },
   alternates: {
@@ -83,13 +87,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  width: 'device-width',
+  width: "device-width",
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
   ],
 };
 
@@ -108,7 +112,14 @@ export default function RootLayout({
           <link rel="manifest" href="/manifest.json" />
         </head>
         <body className="antialiased">
-          {children}
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem
+            disableTransitionOnChange
+          >
+            {children}
+          </ThemeProvider>
           <Analytics />
           <SpeedInsights />
         </body>
